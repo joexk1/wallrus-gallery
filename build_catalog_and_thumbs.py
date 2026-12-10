@@ -1,34 +1,36 @@
 #!/usr/bin/env python3
 """
 Builds:
-1. Points each hosted scene at its real rendered screenshot, web/public/thumbs/<slug>.webp
+1. Points each hosted scene at its real rendered screenshot, public/thumbs/<slug>.webp
    (800x500 captures of the live scene; recapture with a headless browser, not generated here)
-2. Copies all library/*.js scenes -> web/public/scenes/<slug>.js
-3. Verifies 105+ curated official Three.js examples against /tmp/three_files.json
-4. Outputs web/public/scenes/catalog.json
+2. Reads the hosted scenes from public/scenes/ (the canonical copies live in this repo)
+3. Verifies 105+ curated official Three.js examples against three.js's examples/files.json
+4. Outputs public/scenes/catalog.json
 """
 
 import json
 import os
 import re
 import shutil
+import urllib.request
 from pathlib import Path
 
-ROOT = Path("/home/joe/projects/three.js_engine")
-LIB_DIR = ROOT / "library"
-PUBLIC_DIR = ROOT / "web" / "public"
+ROOT = Path(__file__).resolve().parent
+PUBLIC_DIR = ROOT / "public"
+LIB_DIR = PUBLIC_DIR / "scenes"
 SCENES_OUT = PUBLIC_DIR / "scenes"
 THUMBS_OUT = PUBLIC_DIR / "thumbs"
 
 SCENES_OUT.mkdir(parents=True, exist_ok=True)
 THUMBS_OUT.mkdir(parents=True, exist_ok=True)
 
-# Sync canonical scene-checker.js from assets/ into both web/lib/ (Pages Functions) and web/public/vendor/ (browser)
-CHECKER_SRC = ROOT / "assets" / "scene-checker.js"
+# Sync the canonical scene-checker.js from the main wallrus repo (WALLRUS_REPO, default ../wallrus)
+# into lib/ (Pages Functions) and public/vendor/ (browser)
+CHECKER_SRC = Path(os.environ.get("WALLRUS_REPO", ROOT.parent / "wallrus")) / "assets" / "scene-checker.js"
 if CHECKER_SRC.exists():
-    (ROOT / "web" / "lib").mkdir(parents=True, exist_ok=True)
+    (ROOT / "lib").mkdir(parents=True, exist_ok=True)
     (PUBLIC_DIR / "vendor").mkdir(parents=True, exist_ok=True)
-    shutil.copy2(CHECKER_SRC, ROOT / "web" / "lib" / "scene-checker.js")
+    shutil.copy2(CHECKER_SRC, ROOT / "lib" / "scene-checker.js")
     shutil.copy2(CHECKER_SRC, PUBLIC_DIR / "vendor" / "scene-checker.js")
 
 
@@ -197,8 +199,9 @@ def parse_meta_from_html(html_path: Path) -> dict:
 
 
 def main():
-    # Verify official Three.js slugs against /tmp/three_files.json
-    files_json = json.loads(Path("/tmp/three_files.json").read_text(encoding="utf-8"))
+    # Verify official Three.js slugs against three.js's examples/files.json
+    url = "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/files.json"
+    files_json = json.loads(urllib.request.urlopen(url, timeout=30).read())
     all_valid_slugs = set()
     for group_slugs in files_json.values():
         all_valid_slugs.update(group_slugs)
@@ -225,6 +228,7 @@ def main():
 
     # Preferred flagship showcase order at top of grid
     preferred_order = [
+        "living_ascii_grass",
         "overgrown_mech_bay", "solarpunk_studio",
         "sky_crane_sanctuary",
         "singularity",
@@ -271,7 +275,8 @@ def main():
         src_path = js_files[slug]
         ext = src_path.suffix.lstrip(".")
         dst_path = SCENES_OUT / f"{slug}.{ext}"
-        shutil.copy2(src_path, dst_path)
+        if src_path.resolve() != dst_path.resolve():
+            shutil.copy2(src_path, dst_path)
 
         thumb_path = THUMBS_OUT / f"{slug}.webp"
         if not thumb_path.exists():

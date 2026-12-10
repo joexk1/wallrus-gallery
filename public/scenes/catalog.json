@@ -4,11 +4,140 @@
   "site": "https://wallrus.pages.dev",
   "cliQuickstart": "wallrus set https://wallrus.pages.dev/scenes/<slug>.js",
   "counts": {
-    "hosted": 26,
+    "hosted": 29,
     "official": 108,
-    "total": 134
+    "total": 137
   },
   "hosted": [
+    {
+      "slug": "overgrown_mech_bay",
+      "title": "Overgrown Mech Bay",
+      "category": "Nature & Landscape",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Terminal 07 is still listening. An overgrown railway mech hangar bathed in dappled afternoon sunbeams, with a lone rail-scout technician running diagnostics on a moss-draped heavy mech.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Sunlit Overgrowth"
+        },
+        {
+          "key": "2",
+          "label": "Golden Dusk"
+        },
+        {
+          "key": "3",
+          "label": "Midnight Diagnostics"
+        },
+        {
+          "key": "4",
+          "label": "Misty Morning"
+        },
+        {
+          "key": "5",
+          "label": "Pixel Res"
+        },
+        {
+          "key": "V",
+          "label": "Tour 5 Vistas"
+        },
+        {
+          "key": "Space",
+          "label": "Mech Boot Cycle"
+        }
+      ],
+      "kind": "js",
+      "url": "https://wallrus.pages.dev/scenes/overgrown_mech_bay.js",
+      "path": "/scenes/overgrown_mech_bay.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/overgrown_mech_bay.js",
+      "thumbnail": "/thumbs/overgrown_mech_bay.webp"
+    },
+    {
+      "slug": "solarpunk_studio",
+      "title": "Moonlit Solarpunk Studio \u2014 HD-2D",
+      "category": "Cyber & Sci-Fi",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Walkable HD-2D pixel-art brutalist solarpunk megastructure with a cozy violet-lit glass studio, rooftop greenhouse, emerald hydroponics, 5 busy animated robots, waterfalls, and 360\u00b0 valley mountains.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Moonlit Night"
+        },
+        {
+          "key": "2",
+          "label": "Golden Sunset"
+        },
+        {
+          "key": "3",
+          "label": "Monsoon Neon"
+        },
+        {
+          "key": "4",
+          "label": "Misty Dawn"
+        },
+        {
+          "key": "5",
+          "label": "Pixel Res"
+        },
+        {
+          "key": "V",
+          "label": "Tour 5 Vistas"
+        },
+        {
+          "key": "Space",
+          "label": "Studio Pulse"
+        }
+      ],
+      "kind": "js",
+      "url": "https://wallrus.pages.dev/scenes/solarpunk_studio.js",
+      "path": "/scenes/solarpunk_studio.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/solarpunk_studio.js",
+      "thumbnail": "/thumbs/solarpunk_studio.webp"
+    },
+    {
+      "slug": "sky_crane_sanctuary",
+      "title": "Sky Crane Sanctuary",
+      "category": "Nature & Water",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "A colossal cloud-winged crane bows to a child in a boundless cerulean lagoon. ~50,000 stochastic Bayer-dithered Gaussian splats, HD-2D pixel rendering, and real-time planar mirror water.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Cerulean Noon"
+        },
+        {
+          "key": "2",
+          "label": "Golden Dusk"
+        },
+        {
+          "key": "3",
+          "label": "Moonlit Nocturne"
+        },
+        {
+          "key": "4",
+          "label": "Sakura Dawn"
+        },
+        {
+          "key": "5",
+          "label": "Splat / Pixel Mode"
+        },
+        {
+          "key": "V",
+          "label": "Tour Vistas"
+        },
+        {
+          "key": "Space",
+          "label": "Wing Breath"
+        }
+      ],
+      "kind": "js",
+      "url": "https://wallrus.pages.dev/scenes/sky_crane_sanctuary.js",
+      "path": "/scenes/sky_crane_sanctuary.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/sky_crane_sanctuary.js",
+      "thumbnail": "/thumbs/sky_crane_sanctuary.webp"
+    },
     {
       "slug": "singularity",
       "title": "Singularity",
@@ -78,7 +207,7 @@
     },
     {
       "slug": "mistveil_forest",
-      "title": "Mistveil — Living Misty Forest",
+      "title": "Mistveil \u2014 Living Misty Forest",
       "category": "Nature & Water",
       "author": "Wallrus Core",
       "type": "hosted",
@@ -1248,7 +1377,7 @@
     },
     {
       "slug": "webgl_panorama_equirectangular",
-      "title": "360° Equirectangular Panorama",
+      "title": "360\u00b0 Equirectangular Panorama",
       "category": "Space & Shaders",
       "type": "official",
       "description": "Seamless full-sphere panoramic horizon.",

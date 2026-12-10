@@ -3,11 +3,11 @@
 // Uses Joe's authenticated Wrangler session directly against the COMMUNITY KV namespace.
 //
 // Usage:
-//   node web/admin.mjs list [--all]
-//   node web/admin.mjs inspect <id>
-//   node web/admin.mjs approve <id>
-//   node web/admin.mjs reject <id>
-//   node web/admin.mjs delete <id>
+//   node admin.mjs list [--all]
+//   node admin.mjs inspect <id>
+//   node admin.mjs approve <id>
+//   node admin.mjs reject <id>
+//   node admin.mjs delete <id>
 
 import { execFileSync } from 'node:child_process';
 import { writeFileSync, unlinkSync } from 'node:fs';
@@ -118,7 +118,7 @@ if (cmd === 'list') {
   }
 } else if (cmd === 'inspect') {
   if (!arg1) {
-    console.error('Usage: node web/admin.mjs inspect <id>');
+    console.error('Usage: node admin.mjs inspect <id>');
     process.exit(1);
   }
   const sub = kvGet(`sub:${arg1}`);
@@ -132,7 +132,7 @@ if (cmd === 'list') {
   console.log(kvGet(`src:${arg1}`) || '(missing source)');
 } else if (cmd === 'approve' || cmd === 'reject') {
   if (!arg1) {
-    console.error(`Usage: node web/admin.mjs ${cmd} <id>`);
+    console.error(`Usage: node admin.mjs ${cmd} <id>`);
     process.exit(1);
   }
   const raw = kvGet(`sub:${arg1}`);
@@ -157,7 +157,7 @@ if (cmd === 'list') {
   }
 } else if (cmd === 'delete') {
   if (!arg1) {
-    console.error('Usage: node web/admin.mjs delete <id>');
+    console.error('Usage: node admin.mjs delete <id>');
     process.exit(1);
   }
   kvDelete(`sub:${arg1}`);

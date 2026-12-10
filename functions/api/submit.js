@@ -1,7 +1,7 @@
 // POST /api/submit  (multipart/form-data)
 // Fields: title, github, description, category, url | file (.js upload), website (honeypot)
 // Stores a PENDING submission + a snapshot of the scene source in KV. Nothing is public until
-// approved with web/admin.mjs.
+// approved with admin.mjs.
 import {
   CATEGORIES, GH_RE, MAX_BYTES, MAX_PENDING, RATE_LIMIT_PER_HOUR, json, sha256Hex,
 } from '../../lib/community.js';

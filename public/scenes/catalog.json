@@ -4,11 +4,50 @@
   "site": "https://wallrus.pages.dev",
   "cliQuickstart": "wallrus set https://wallrus.pages.dev/scenes/<slug>.js",
   "counts": {
-    "hosted": 31,
+    "hosted": 32,
     "official": 108,
-    "total": 139
+    "total": 140
   },
   "hosted": [
+    {
+      "slug": "living_ink",
+      "title": "Living Ink",
+      "category": "Space & Shaders",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "3D ink blooming through dark water, or a lava lamp, drawn as living ASCII glyphs that turn with the flow. Fly through it in Interactive Mode; the cursor orbits it when pinned. Seamless loop, five palettes.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Ink Bloom"
+        },
+        {
+          "key": "2",
+          "label": "Lava Lamp"
+        },
+        {
+          "key": "3",
+          "label": "Abyss"
+        },
+        {
+          "key": "4",
+          "label": "Nebula"
+        },
+        {
+          "key": "5",
+          "label": "Sumi"
+        },
+        {
+          "key": "L",
+          "label": "Ink / Lava"
+        }
+      ],
+      "kind": "js",
+      "url": "https://wallrus.pages.dev/scenes/living_ink.js",
+      "path": "/scenes/living_ink.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/living_ink.js",
+      "thumbnail": "/thumbs/living_ink.webp"
+    },
     {
       "slug": "moonlit_pines",
       "title": "Moonlit Pines",

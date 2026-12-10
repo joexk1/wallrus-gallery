@@ -4,11 +4,54 @@
   "site": "https://wallrus.pages.dev",
   "cliQuickstart": "wallrus set https://wallrus.pages.dev/scenes/<slug>.js",
   "counts": {
-    "hosted": 30,
+    "hosted": 31,
     "official": 108,
-    "total": 138
+    "total": 139
   },
   "hosted": [
+    {
+      "slug": "moonlit_pines",
+      "title": "Moonlit Pines",
+      "category": "Nature & Landscape",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "A pine treeline swaying under a full moon, drawn as living ASCII stroke glyphs in a seamless loop. Sky, far, mid and near trees slide apart with the cursor; seven theme palettes. Strand motion ported from yusen-dev/living-ascii.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Natural"
+        },
+        {
+          "key": "2",
+          "label": "Catppuccin"
+        },
+        {
+          "key": "3",
+          "label": "Tokyo Night"
+        },
+        {
+          "key": "4",
+          "label": "Gruvbox"
+        },
+        {
+          "key": "5",
+          "label": "Nord"
+        },
+        {
+          "key": "6",
+          "label": "Ros\u00e9 Pine"
+        },
+        {
+          "key": "7",
+          "label": "Kanagawa"
+        }
+      ],
+      "kind": "js",
+      "url": "https://wallrus.pages.dev/scenes/moonlit_pines.js",
+      "path": "/scenes/moonlit_pines.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/moonlit_pines.js",
+      "thumbnail": "/thumbs/moonlit_pines.webp"
+    },
     {
       "slug": "living_ascii_grass",
       "title": "Living ASCII Grass",

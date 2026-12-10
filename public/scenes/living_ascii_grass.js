@@ -129,6 +129,8 @@ function deriveMaps(img) {
 const SEG = 7;
 const COMMON = /* glsl */`
   uniform sampler2D tImg, tMap, tField;
+  uniform vec2 uCover;
+  vec2 img(vec2 uv) { return (uv - 0.5) * uCover + 0.5; }   // screen uv -> image uv (cover-fit)
   uniform vec2 uRes, uWind, uPar;
   uniform vec3 uSheen;
   uniform float uT, uLight, uAmp;
@@ -155,6 +157,7 @@ const COMMON = /* glsl */`
   float sunPool(vec2 rq) { return smoothstep(0.32, 0.72, pfbm(rq * 1.3 + vec2(0.0, 5.1) - vec2(2.0 * uT, 0.0), vec2(2.0, 1000.0))); }
   vec3 poolTint(float sun) { return mix(vec3(0.74, 0.84, 0.72), vec3(1.25, 1.2, 0.98), sun); }
   float relight(vec2 uv) {
+    uv = img(uv);
     vec2 px = 5.0 / uRes;
     vec4 l = texture(tMap, uv - vec2(px.x, 0.0)), r = texture(tMap, uv + vec2(px.x, 0.0));
     vec4 d = texture(tMap, uv - vec2(0.0, px.y)), u = texture(tMap, uv + vec2(0.0, px.y));
@@ -192,7 +195,7 @@ const STRAND_VS = /* glsl */`
   varying float vS, vSide, vGust, vLayer;
   const int SEG = ${SEG};
   void main() {
-    vec4 m = texture(tMap, aRoot);
+    vec4 m = texture(tMap, img(aRoot));
     vec2 q = isoOf(aRoot), rq = windFrame(q);
     vec2 sv = m.ba * 2.0 - 1.0;
     float th = 0.5 * atan(sv.y, sv.x);
@@ -245,7 +248,7 @@ const STRAND_FS = /* glsl */`
     // heading as a doubled-angle vector (opposite headings agree), weighted to the tip
     float w = 0.4 + s;
     oDir = vec4(vec2(vDir.x * vDir.x - vDir.y * vDir.y, 2.0 * vDir.x * vDir.y) * w, w, 1.0);
-    vec3 c = toLin(texture(tImg, vRestUv).rgb);
+    vec3 c = toLin(texture(tImg, img(vRestUv)).rgb);
     c *= mix(0.72, 1.18, pow(s, 0.6)) * (1.0 - 0.22 * vSide * vSide);
     vec2 uv = gl_FragCoord.xy / uRes;
     float sun = fieldAt(uv).b;
@@ -268,7 +271,7 @@ const GROUND_FS = /* glsl */`
   layout(location = 1) out vec4 oDir;
   void main() {
     vec2 uv = vUv - parShift(0.0) / uRes;   // undergrowth rides with the far layer
-    vec3 c = toLin(textureLod(tImg, uv, 1.5).rgb) * 0.62 * 0.72;
+    vec3 c = toLin(textureLod(tImg, img(uv), 1.5).rgb) * 0.62 * 0.72;
     oColor = vec4(c * poolTint(fieldAt(vUv).b), 1.0);
     oDir = vec4(0.0);
   }`;
@@ -482,7 +485,9 @@ export function setup(ctx) {
     photo.minFilter = THREE.LinearMipmapLinearFilter;
     photo.needsUpdate = true;
     const rad = (d) => (d * Math.PI) / 180;
+    const cover = (a => new THREE.Vector2(Math.min(1, (W / H) / a), Math.min(1, a / (W / H))))(img.width / img.height);   // cover-fit: keep the image's proportions, crop the overflow
     const uniforms = {
+      uCover: { value: cover },
       tImg: { value: photo }, tMap: { value: maps.tex },
       uRes: { value: new THREE.Vector2(FW, FH) }, uT: { value: 0 }, uPar: { value: new THREE.Vector2() },
       uWind: { value: new THREE.Vector2(Math.cos(rad(WIND_DEG)), Math.sin(rad(WIND_DEG))) },

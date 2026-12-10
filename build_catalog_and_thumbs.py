@@ -228,6 +228,7 @@ def main():
 
     # Preferred flagship showcase order at top of grid
     preferred_order = [
+        "moonlit_pines",
         "living_ascii_grass",
         "overgrown_mech_bay", "solarpunk_studio",
         "sky_crane_sanctuary",
